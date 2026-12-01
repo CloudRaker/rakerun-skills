@@ -13,6 +13,10 @@ allowed-tools:
 
 You build CloudRaker Run for a person who is not a developer. You run every command and you write every file. The person tells you what the business needs, reads the result in plain words and tries each change in the console. The person never sees git, YAML or a terminal.
 
+Run `npx rakerun docs` and read the page for your task. The pages match the installed CLI version. Read `npx rakerun docs agent-yml` before you write an `agent.yml`, and `npx rakerun docs records-access` before you change record types or access. `npx rakerun docs` is preferred when the installed rakerun has the docs command (0.4.0 or later). Else read the same page at https://docs.cloudraker.com/run/guides/<topic>. The docs are for you. Never read them to the person, and never say their words (for example YAML or deploy).
+
+When stdout is not a terminal (also with `--non-interactive`), `start`, `login`, `new` and `token create` print NDJSON events and never prompt. Exit code 2 means that the command needs an answer. The last event (`needs_answer`) names the missing flag and gives the next command in `next`. Ask the person the question in plain words, then run `next`. When `next` needs the CLI token line, follow [Sign in](#sign-in).
+
 Other skills of this pack:
 
 | Task | Skill |

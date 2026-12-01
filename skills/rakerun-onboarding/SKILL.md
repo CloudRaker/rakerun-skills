@@ -11,6 +11,8 @@ allowed-tools:
 
 The console has an onboarding checklist per organization. You drive the same checklist from the terminal. The user sees your progress in the console sidebar.
 
+Run `rakerun docs` and read the page for your task. The pages match the installed CLI version. Read `rakerun docs records-access` before you write record types and access rules, `rakerun docs agent-yml` before you change `agent.yml`, and `rakerun docs connectors` before you add a tool. `rakerun docs` is preferred when your rakerun has the docs command (0.4.0 or later). Else read the same page at https://docs.cloudraker.com/run/guides/<topic>.
+
 ## 0. The onboarding session
 
 The user can start with a prompt from the console or the sign-up ("Copy prompt"). The prompt holds a session link. Send a GET request to it. The answer is markdown: the current step, one next action and the rules. Do the steps in order:
@@ -46,10 +48,9 @@ With an onboarding session, the login is `npx rakerun login --session <id>` (sec
 
 ```bash
 npx rakerun login --org <slug> --wait   # on the user's computer, in the background: prints a link and a code, then waits
-npx rakerun login --base-url https://<host> --token '<org> crk_...'   # in the cloud: the line the user copied from the /cli page
 ```
 
-On the user's computer, give the user the link and the code from your output. Ask them to click Connect when the page shows the same code, and keep the command running until it ends. In the cloud (a sandbox, a container), never run `login` without `--token`, and never with `--wait`: it cannot finish. Ask the user to open `<console_url>/cli`, click **Create CLI token** and paste the line here, then log in with `--token`. Never print the token back and never write it to a file. See the sign-in section of the `rakerun` skill.
+On the user's computer, give the user the link and the code from your output. Ask them to click Connect when the page shows the same code, and keep the command running until it ends. Not on the user's computer (a sandbox, a container, CI), never use `--wait`: it cannot finish. Follow the three steps of the sign-in section of the `rakerun` skill. Never ask for a token in chat, never print a token and never write it to a file.
 
 ## 2. Read the state and the rules
 
@@ -88,7 +89,7 @@ Ask the user: "What are you here to build?" Then find the structure of the work,
 5. **Documents that come in.** Email attachments or uploads that an agent must file into a case. They need a filing queue: a record type that only the queue team can open, with a `takes` field that has `filing`, and a filing agent.
 6. **Agents that people call.** The agents that people start from the console get `triggers.chat` with an `audience`.
 
-Write the plan back in plain words, one line for each record type, and let the user correct it. Never invent a team or a person. You write the `_schemas` files in step 5. The keys, the examples and the filing queue are in the [rakerun-records](../rakerun-records/SKILL.md) skill.
+Write the plan back in plain words, one line for each record type, and let the user correct it. Never invent a team or a person. You write the `_schemas` files in step 5. The keys and the filing queue are in `rakerun docs records-access`. The questions and the order of work are in the [rakerun-records](../rakerun-records/SKILL.md) skill.
 
 ## 5. First agents
 

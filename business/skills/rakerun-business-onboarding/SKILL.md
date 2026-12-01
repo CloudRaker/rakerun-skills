@@ -13,6 +13,8 @@ allowed-tools:
 
 The console has an onboarding checklist for each organization. You do the same steps from your side, and the person sees the progress in the console. You run every command. The person answers questions in plain words. Use the words of the [rakerun-business](../rakerun-business/SKILL.md) skill, and never say branch, commit, push, repo, YAML, deploy, space, reach, stamp or hop.
 
+Run `npx rakerun docs` and read the page for your task. The pages match the installed CLI version. Read `npx rakerun docs records-access` before you write record types and access rules, `npx rakerun docs agent-yml` before you write an `agent.yml`, and `npx rakerun docs doors-yml` before you write a front door. `npx rakerun docs` is preferred when the installed rakerun has the docs command (0.4.0 or later). Else read the same page at https://docs.cloudraker.com/run/guides/<topic>. The docs are for you. Never read them to the person.
+
 ## 0. The onboarding session
 
 The person can start with a prompt from the console or the sign-up ("Copy prompt"). The prompt holds a session link. Send a GET request to it. The answer is markdown: the current step, one next action and the rules. Do the steps in order:
