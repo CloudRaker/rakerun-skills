@@ -22,6 +22,8 @@ The user can start with a prompt from the console or the sign-up ("Copy prompt")
 | Step 3 of 4 | The user selected Connect. The login command ends | 1. Sign in |
 | Step 4 of 4 | Install the skill pack, read the state, build the agents on a Draft | 2 to 7 |
 
+The session sets up Run, Paperwork or both. The interview finds the products, and the session gives the build steps for each one: Paperwork first, then Run. For the Paperwork steps, follow the session text. When the session gives the Paperwork steps, install the Paperwork skill pack: `npx rakerun skills add paperwork`. The login gives the CLI one key. It also works for the Paperwork commands on API v2: `npx rakerun paperwork <command> --json` and `npx rakerun jobs <command>`. Do not install another CLI and do not sign in again.
+
 The login command stores the CLI login and prints no token. Then the session closes, and its link answers "Session not found". This is correct. Continue with section 2. If you do not know whether the login ended, run `npx rakerun whoami`: when it prints an organization, the login is done. When it fails, ask the user to select "Copy prompt" again. Outside production, the session step gives the exact login command with its origin flag: copy it as it is.
 
 If you cannot run terminal commands, tell the user: this version needs an AI agent with a terminal, such as Claude Code, Codex or Cursor. The user can also build agents by hand in the console.

@@ -40,7 +40,7 @@ Use the words of the console. Never say these words to the person: branch, commi
 
 ## Sign in
 
-**With an onboarding session:** the person pasted a prompt with a session link ("Copy prompt" in the console or the sign-up). Send a GET request to the link and follow its steps. The sign-in is `npx rakerun login --session <id>`. See [rakerun-business-onboarding](../rakerun-business-onboarding/SKILL.md).
+**With an onboarding session:** the person pasted a prompt with a session link ("Copy prompt" in the console or the sign-up). Send a GET request to the link and follow its steps. The sign-in is `npx rakerun login --session <id>`. The session sets up Run, Paperwork or both. The login key also works for the Paperwork commands on API v2 (`npx rakerun paperwork <command> --json`, `npx rakerun jobs <command>`). See [rakerun-business-onboarding](../rakerun-business-onboarding/SKILL.md).
 
 A person approves each sign-in. In this version, that person must be an admin (see [Who can sign in](#who-can-sign-in)). Select the path for the place where you run. Replace `<project>` with a short project name in lowercase, for example `clinic`. This pack is already installed, so add `--skills none`.
 

@@ -45,7 +45,7 @@ npx skills add CloudRaker/rakerun-skills --agent cursor
 ```
 
 The installer adds project skills for Cursor. It does not require a separate rules file.
-A new person selects **Copy prompt** in the Run console or the sign-up and pastes the prompt into their agent. The prompt holds an onboarding session link: the agent reads it, interviews the person and connects with `npx rakerun login --session <id>`.
+A new person selects **Copy prompt** in the Run console or the sign-up and pastes the prompt into their agent. The prompt holds an onboarding session link: the agent reads it, interviews the person and connects with `npx rakerun login --session <id>`. The session sets up Run, Paperwork or both. The login key also works for the Paperwork commands on API v2 (`npx rakerun paperwork <command> --json`, `npx rakerun jobs <command>`).
 For an organization that already works, copy the setup prompt from the toast at the bottom right of the [Run console](https://run.cloudraker.com/agent-setup).
 To reopen it, select **Connect your agent** in the account menu. Your coding agent handles setup.
 CLI token creation requires an administrator. Every role can read the instructions.
