@@ -49,7 +49,7 @@ A new person selects **Copy prompt** in the Run console or the sign-up and paste
 For an organization that already works, copy the setup prompt from the toast at the bottom right of the [Run console](https://run.cloudraker.com/agent-setup).
 To reopen it, select **Connect your agent** in the account menu. Your coding agent handles setup.
 CLI token creation requires an administrator. Every role can read the instructions.
-Run uses this CLI and skills. The server at `mcp.cloudraker.com` serves Paperwork and Workspace.
+Paperwork commands call API v2 on the host of your organization.
 
 Or as a Claude Code plugin:
 
