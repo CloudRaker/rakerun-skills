@@ -118,6 +118,7 @@ Keep signed file URLs in runtime memory only. The viewer resolves each file thro
 Use the existing Input, Select, Textarea, DataTable and RecordForm components for app-specific workflows.
 Keep clinical rules, approval fields, message templates and simulation notices in the client project.
 Give only human reviewers write access to approval records. The execution agent must independently validate the approved content and source revision.
+To show the approver, write `{"$state": "/user/email"}` in the approve action. Never ask the person to type their own email. The browser sends that value, so it is for display only. The record history keeps the real writer and is the audit record.
 The catalog is closed. Never invent a component or embed custom React or JavaScript in an app JSON file.
 
 Some CLI versions scaffold HTML. Check the generated extension and replace the body with JSON for a new app.
@@ -211,7 +212,7 @@ Root `agent.yml`: `access: { publishers: [admins, lea@acme.com] }`. A publisher 
 | `await run.data.create(table, data)`, `update(table, id, data)`, `delete(table, id)` | Change rows. `delete` works only in a team app, for a table in `tables.delete` |
 | `await run.state.get()`, `run.state.set(json)` | Small shared state for layout and settings, 256 KB. A stale write fails with "Someone changed this. Try again." |
 | `await run.actions.list()`, `run.actions.start(id, input)` | Team apps only. The person confirms, then a conversation of the target agent starts |
-| `run.user()` | `{name, admin}`. No email |
+| `run.user()` | `{name, admin}`. No email in an HTML app. A JSON app reads `{"$state": "/user/email"}` |
 | `run.ask(text)` | A message to the agent |
 | `run.on('data' or 'action' or 'theme' or 'size', cb)` | `data` comes after own writes, after an action ends, on tab focus and every 30 s. Query again in the callback |
 
