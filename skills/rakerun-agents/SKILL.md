@@ -193,6 +193,10 @@ source: { ... } # written by Share with team; do not edit
 
 App details only narrow access. For an app of an agent, the app audience is the agent audience AND `audience`. The app tables are the agent `data` grants AND `tables`. An action needs use of the app and use of the target agent. A string field takes `enum`, `format` (`date`, `date-time`, `email`) and `maxLength`. No `$ref` and no nested objects.
 
+Set `input_mode: json` to pass the form fields to the agent as an object. Include an
+`input_schema` and omit `prompt`. Declare the field names the target agent expects. A row
+picker passes its record ID. Run checks the object against the agent's input schema.
+
 Root `apps.yml`:
 
 ```yaml
@@ -234,7 +238,8 @@ Rows go to Memory. State is not a database. Tool approvals inside an action conv
 | `app_action_duplicate` | error | Two actions with one `id` |
 | `app_action_agent_unknown` | error | `actions[].agent` is not an agent of the project |
 | `app_action_agent_not_chat` | error | The target agent has no `triggers.chat` and no `input_schema` |
-| `app_action_input_schema_text` | error | The `type` of the target agent `input_schema` leaves out `string`. An action sends a text |
+| `app_action_agent_schema_missing` | warning | A JSON action targets an agent with no `input_schema` |
+| `app_action_input_schema_text` | error | A text action targets an agent whose `input_schema` type leaves out `string` |
 | `app_action_input_invalid` | error | `input_schema` is outside the subset, or `x-run-row` names a table the app does not read |
 | `app_action_prompt_field` | warning | `{{field}}` in `prompt` is not in `input_schema` |
 | `app_action_audience` | warning | Fewer people can use the target agent than the app |
