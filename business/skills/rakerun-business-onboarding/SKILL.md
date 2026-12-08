@@ -151,7 +151,6 @@ npx rakerun run start <agent> --repo <project> --branch changes/first-agents --i
 In the change, do not try an agent that reads or writes a new record type. There, its data tools answer `schema_not_found`, because the new record types exist only after "Make it live". The files are not wrong, so do not change them for it. Tell the person, and try that agent after "Make it live" (section 8), with no `--branch`.
 
 - `402 insufficient_ai_credits`: the AI credits are used up. Send the person to the Billing page of the console. Do not try again.
-- `403 run_access_required`: the organization has no access yet. The change stays saved. Ask the person for the access code, run `npx rakerun access redeem <code>`, then try again. Never guess a code. Without a code, finish the other steps and tell the person that the agents start to work when the organization has access.
 
 ## 8. Make it live and invite people
 

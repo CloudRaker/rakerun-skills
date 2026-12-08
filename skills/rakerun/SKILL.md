@@ -47,20 +47,6 @@ Profiles: one per org host in `~/.config/rakerun/config.json`. `rakerun profile 
 
 `login`, `start`, `new` and `token create` can prompt. With `--non-interactive`, or when stdout is not a terminal (your tool reads it), they never prompt. They print NDJSON events on stdout instead. A piped stdin without the flag still answers the prompts, one line each. A browser sign-in also prints an `open_url` event with the link and the code. Exit code 2 means "the command needs an answer". The last event, `{"type":"needs_answer",...}`, names the missing flag and gives the full next command in `next`. Read it, get the answer, and run `next`. When `next` needs a token, follow the sign-in rules above. Never ask for the token in chat.
 
-## Early access and the waitlist
-
-CloudRaker Run is in early access. An organization without access is waitlisted. A waitlisted org can sign up, do the onboarding, create projects, import templates and deploy agents. It cannot run them: every run and turn answers `403 run_access_required`. The CLI then prints the waitlist message, not the raw error.
-
-```bash
-rakerun access                         # granted or waitlisted, for the org of the profile
-rakerun access redeem RUN-ABCD-EFGH    # redeem an access code; runs open at once
-```
-
-- Do not retry a run that answers `run_access_required`. Tell the user that the agents are saved and deployed, and that runs start when the org has access.
-- Ask the user for an access code. Never guess one. A code looks like `RUN-XXXX-XXXX`.
-- Redeem errors: the code is not valid, has expired, or has no uses left; too many attempts (wait one minute); or access could not be turned on (the code stays unused, try again later).
-- For faster access, the user writes to support@cloudraker.com or opens the chat in the console.
-
 ## The loop
 
 ```bash

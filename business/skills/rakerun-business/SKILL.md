@@ -64,14 +64,6 @@ The line holds a secret. Never print it, never repeat it in the chat and never w
 
 After the sign-in, `npx rakerun whoami --json` gives `console_url`, the address of the console.
 
-### Access code
-
-Sign-up and saved changes need no code. The agents need an access code to work (`RUN-XXXX-XXXX`). Until the organization has one, each run answers `run_access_required`.
-
-1. Ask the person for the access code. Never guess a code.
-2. Run `npx rakerun access redeem <code>`.
-3. `npx rakerun access` tells you if the organization has access.
-
 ### Who can sign in
 
 In this version, only an admin can connect you to Run. Each sign-in creates a CLI token, and only an admin can create one. "Can build" does not change this. When the page shows "This action needs the admin role.", the person is not an admin. Say: "Only an admin can connect me to Run. You can make the change yourself in the agent settings of the console, or an admin can do this work with me."
@@ -148,7 +140,6 @@ An agent that starts on its own (an email, a schedule) acts as the agent: its `d
 | The command answers | What you say and do |
 | --- | --- |
 | Lint errors | Fix the files, check again. Say: "I found a problem in the change and fixed it." |
-| `run_access_required` (403) | "The agents are saved. They start to work when your organization has access. Do you have an access code?" |
 | `insufficient_ai_credits` (402) | "The AI credits are used up. Add credits on the Billing page of the console." Do not try again. |
 | `forbidden`, or "This action needs the admin role." | Only an admin can do this step. Say: "Only an admin can do this. Ask an admin to do it, or make the change yourself in the agent settings of the console." Do not ask for "Can build": it does not help. |
 | The save is refused because the change moved | Someone changed the same change in the console. Put your edits on top of their version with `npx -y --package=rakerun -- git pull --rebase origin changes/<slug>`, then save again. When git reports a conflict, run `git rebase --abort`. Tell the person which part changed in both places, and ask which version to keep. |

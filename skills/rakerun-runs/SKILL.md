@@ -16,7 +16,7 @@ Run `rakerun docs` and read the page for your task. The pages match the installe
 - Stream, do not poll: `--stream` prints the events as they arrive and ends on the terminal event.
 - Test a door with `rakerun conversation start --door <repo>/<name> ... --stream`, not with `run start` (see [rakerun-doors](../rakerun-doors/SKILL.md)).
 - Read the trace first on a failed run: the failing span carries the error.
-- `run_access_required` (403): the org is on the waitlist. Do not retry. `insufficient_ai_credits` (402): the AI wallet is empty. Do not retry: send the user to the console Billing page.
+- `insufficient_ai_credits` (402): the AI wallet is empty. Do not retry: send the user to the console Billing page.
 - An agent that is only on a branch needs `--repo` and `--branch`.
 
 ## Start and stream
