@@ -234,6 +234,7 @@ Rows go to Memory. State is not a database. Tool approvals inside an action conv
 | `app_action_duplicate` | error | Two actions with one `id` |
 | `app_action_agent_unknown` | error | `actions[].agent` is not an agent of the project |
 | `app_action_agent_not_chat` | error | The target agent has no `triggers.chat` and no `input_schema` |
+| `app_action_input_schema_text` | error | The `type` of the target agent `input_schema` leaves out `string`. An action sends a text |
 | `app_action_input_invalid` | error | `input_schema` is outside the subset, or `x-run-row` names a table the app does not read |
 | `app_action_prompt_field` | warning | `{{field}}` in `prompt` is not in `input_schema` |
 | `app_action_audience` | warning | Fewer people can use the target agent than the app |
