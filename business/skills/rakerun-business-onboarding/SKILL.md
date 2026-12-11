@@ -1,7 +1,7 @@
 ---
 name: rakerun-business-onboarding
 description: |
-  Set up CloudRaker Run (cloudraker.run) for a business, from the first sign-in to a first change that people try in the console. Fill the organization profile, ask "What are you here to build?", then write the structure: record types, "Linked to" fields and their direction, teams, who can open what, a queue for incoming documents and the assistants that people chat with. Read the access sentences to the person before you save the change. Use when a person who does not write code asks you to set up, onboard or get started with CloudRaker Run, or pastes a prompt with an onboarding session link (the "Copy prompt" action of the console or the sign-up).
+  Set up CloudRaker Run (cloudraker.run) for a business, from the first sign-in to a first change that people try in the console. Fill the organization profile, ask "What are you here to build?", then write the structure: record types, "Linked to" fields and their direction, teams, who can open what, a queue for incoming documents and the assistants that people chat with. Read the access sentences to the person before you save the change. Use when a person who does not write code asks you to set up, onboard or get started with CloudRaker Run, or pastes a prompt from the sign-up with an onboarding session link, or the setup prompt of the console ("Copy setup prompt").
 allowed-tools:
   - Bash(npx rakerun *)
   - Bash(rakerun *)
@@ -17,7 +17,7 @@ Run `npx rakerun docs` and read the page for your task. The pages match the inst
 
 ## 0. The onboarding session
 
-The person can start with a prompt from the console or the sign-up ("Copy prompt"). The prompt holds a session link. Send a GET request to it. The answer is markdown: the current step, one next action and the rules. Do the steps in order:
+The person can start with a prompt from the sign-up ("Copy the prompt for your agent"). That prompt holds a session link. Send a GET request to it. The answer is markdown: the current step, one next action and the rules. Do the steps in order:
 
 | Session step | What you do | Section of this skill |
 | --- | --- | --- |
@@ -28,7 +28,9 @@ The person can start with a prompt from the console or the sign-up ("Copy prompt
 
 The session sets up Run, Paperwork or both. The interview finds the products, and the session gives the build steps for each one: Paperwork first, then Run. For the Paperwork steps, follow the session text. When the session gives the Paperwork steps, install the Paperwork skill pack: `npx rakerun skills add paperwork`. The login gives the CLI one key. It also works for the Paperwork commands on API v2: `npx rakerun paperwork <command> --json` and `npx rakerun jobs <command>`. Do not install another CLI and do not sign in again.
 
-The login command stores the CLI login and prints no token. Then the session closes, and its link answers "Session not found". This is correct. Continue with section 2. If you do not know whether the login ended, run `npx rakerun whoami`: when it prints an organization, the login is done. When it fails, ask the person to select "Copy prompt" again. Outside production, the session step gives the exact login command with its origin flag: copy it as it is.
+The login command stores the CLI login and prints no token. Then the session closes, and its link answers "Session not found". This is correct. Continue with section 2. If you do not know whether the login ended, run `npx rakerun whoami`: when it prints an organization, the login is done. When it fails, ask the person to copy a new prompt: in the sign-up, or with **Copy setup prompt** on the Get started page of the console. Outside production, the session step gives the exact login command with its origin flag: copy it as it is.
+
+The prompt from the console ("Copy setup prompt") holds no session link. It names the organization: sign in as in section 1, then continue with section 2.
 
 If you cannot run terminal commands, tell the person: "This version needs an AI agent with a terminal, such as Claude Code, Codex or Cursor. You can also build agents by hand in the console."
 
@@ -169,4 +171,4 @@ Work through the open `tool:*` items of the checklist:
 - `tool:google-workspace`, `tool:microsoft-365`: the Email and calendar page of the console.
 - Other tools: `npx rakerun connector add <id> --url <mcp url> --auth oauth`, `npx rakerun connector grant <id> --repo <project>`, then `npx rakerun connector connect <id>`. The person signs in in the browser.
 
-The person can skip an optional item: `npx rakerun onboarding skip <item>`. Stop when the person asks. The checklist keeps the state, so the person can continue later.
+The person can skip an optional item: `npx rakerun onboarding skip <item>`. Never skip `profile`: ask the questions and save it with `npx rakerun onboarding set`. Stop when the person asks. The checklist keeps the state, so the person can continue later.

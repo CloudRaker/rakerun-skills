@@ -27,7 +27,7 @@ rakerun start                   # no org yet: sign-up, org, token, first project
 rakerun whoami
 ```
 
-**With an onboarding session:** the user pasted a prompt with a session link ("Copy prompt" in the console or the sign-up). Send a GET request to the link and follow its steps. The sign-in is `rakerun login --session <id>`: it waits until the user selects Connect on the page of the link, then stores the login and prints no token. The session sets up Run, Paperwork or both. The login key also works for the Paperwork commands on API v2 (`rakerun paperwork <command> --json`, `rakerun jobs <command>`). See [rakerun-onboarding](../rakerun-onboarding/SKILL.md).
+**With an onboarding session:** the user pasted a prompt with a session link ("Copy the prompt for your agent" in the sign-up). Send a GET request to the link and follow its steps. The sign-in is `rakerun login --session <id>`: it waits until the user selects Connect on the page of the link, then stores the login and prints no token. The session sets up Run, Paperwork or both. The login key also works for the Paperwork commands on API v2 (`rakerun paperwork <command> --json`, `rakerun jobs <command>`). See [rakerun-onboarding](../rakerun-onboarding/SKILL.md).
 
 `login` and `start` need a sign-in in the browser. Pick the path by where you run:
 

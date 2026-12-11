@@ -1,7 +1,7 @@
 ---
 name: rakerun-onboarding
 description: |
-  Set up cloudraker.run for the user from start to first working agent: sign in, fill the organization profile, read the company website, ask what the user is here to build and write its record types, links, teams and access rules, suggest and import templates, test an agent on a branch, connect Slack, Microsoft 365, Google Workspace and MCP tools, and work through the console onboarding checklist. Use when the user asks you to set up, onboard or get started with CloudRaker Run, or pastes a prompt with an onboarding session link (the "Copy prompt" action of the console or the sign-up).
+  Set up cloudraker.run for the user from start to first working agent: sign in, fill the organization profile, read the company website, ask what the user is here to build and write its record types, links, teams and access rules, suggest and import templates, test an agent on a branch, connect Slack, Microsoft 365, Google Workspace and MCP tools, and work through the console onboarding checklist. Use when the user asks you to set up, onboard or get started with CloudRaker Run, or pastes a prompt from the sign-up with an onboarding session link, or the setup prompt of the console ("Copy setup prompt").
 allowed-tools:
   - Bash(rakerun *)
   - Bash(npx rakerun *)
@@ -9,13 +9,13 @@ allowed-tools:
 
 # Onboarding
 
-The console has an onboarding checklist per organization. You drive the same checklist from the terminal. The user sees your progress in the console sidebar.
+The console has an onboarding checklist per organization. You drive the same checklist from the terminal. The user sees your progress on the **Get started** page of the console.
 
 Run `rakerun docs` and read the page for your task. The pages match the installed CLI version. Read `rakerun docs records-access` before you write record types and access rules, `rakerun docs agent-yml` before you change `agent.yml`, and `rakerun docs connectors` before you add a tool. `rakerun docs` is preferred when your rakerun has the docs command (0.4.0 or later). Else read the same page at https://docs.cloudraker.com/run/guides/<topic>.
 
 ## 0. The onboarding session
 
-The user can start with a prompt from the console or the sign-up ("Copy prompt"). The prompt holds a session link. Send a GET request to it. The answer is markdown: the current step, one next action and the rules. Do the steps in order:
+The user can start with a prompt from the sign-up ("Copy the prompt for your agent"). That prompt holds a session link. Send a GET request to it. The answer is markdown: the current step, one next action and the rules. Do the steps in order:
 
 | Session step | What you do | Section of this skill |
 | --- | --- | --- |
@@ -26,7 +26,9 @@ The user can start with a prompt from the console or the sign-up ("Copy prompt")
 
 The session sets up Run, Paperwork or both. The interview finds the products, and the session gives the build steps for each one: Paperwork first, then Run. For the Paperwork steps, follow the session text. When the session gives the Paperwork steps, install the Paperwork skill pack: `npx rakerun skills add paperwork`. The login gives the CLI one key. It also works for the Paperwork commands on API v2: `npx rakerun paperwork <command> --json` and `npx rakerun jobs <command>`. Do not install another CLI and do not sign in again.
 
-The login command stores the CLI login and prints no token. Then the session closes, and its link answers "Session not found". This is correct. Continue with section 2. If you do not know whether the login ended, run `npx rakerun whoami`: when it prints an organization, the login is done. When it fails, ask the user to select "Copy prompt" again. Outside production, the session step gives the exact login command with its origin flag: copy it as it is.
+The login command stores the CLI login and prints no token. Then the session closes, and its link answers "Session not found". This is correct. Continue with section 2. If you do not know whether the login ended, run `npx rakerun whoami`: when it prints an organization, the login is done. When it fails, ask the user to copy a new prompt: in the sign-up, or with **Copy setup prompt** on the Get started page of the console. Outside production, the session step gives the exact login command with its origin flag: copy it as it is.
+
+The prompt from the console ("Copy setup prompt") holds no session link. It names the organization: sign in as in section 1, then continue with section 2.
 
 If you cannot run terminal commands, tell the user: this version needs an AI agent with a terminal, such as Claude Code, Codex or Cursor. The user can also build agents by hand in the console.
 
@@ -147,7 +149,7 @@ Work through the open `tool:*` items:
 - `tool:google-workspace`, `tool:microsoft-365`: the console Email and calendar page.
 - Other tools: `npx rakerun connector add <id> --url <mcp url> --auth oauth`, `npx rakerun connector grant <id> --repo agents`, then `npx rakerun connector connect <id>` (the user signs in in the browser).
 
-`publish` means a merge to the default branch: do it only when the user says so. The user can skip an optional item: `npx rakerun onboarding skip <item>`. Stop when the user asks; the checklist keeps the state.
+`publish` means a merge to the default branch: do it only when the user says so. The user can skip an optional item: `npx rakerun onboarding skip <item>`. Never skip `profile`: ask the questions and save it with `npx rakerun onboarding set`. Only a person without a coding agent skips it, in the console. Stop when the user asks; the checklist keeps the state.
 
 After the publish, the new record types exist. Test each agent that keeps records, now with no `--branch`:
 
